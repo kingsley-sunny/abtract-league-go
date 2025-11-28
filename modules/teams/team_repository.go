@@ -14,3 +14,15 @@ func NewTeamRepository() *TeamRepository {
 		BaseRepository: base.New[models.Team](),
 	}
 }
+
+func (r *TeamRepository) GetBySlug(slug string) models.Team {
+	var team models.Team
+	team = r.BaseRepository.FindOne(&team, map[string]any{"slug": slug})
+	return team
+}
+
+func (r *TeamRepository) GetTeamByName(name string) models.Team {
+	var team models.Team
+	team = r.BaseRepository.FindOne(&team, map[string]any{"name": name})
+	return team
+}
